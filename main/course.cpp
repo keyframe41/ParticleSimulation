@@ -41,7 +41,7 @@ int main() {
 
     sf::Clock timer, fpstimer;
     sf::Font font;
-    font.loadFromFile("assets/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
 
     ObstacleBox& top = solver.addObstacleBox({window_width * 2, 10}, {0, 100});
     top.breakable = true;

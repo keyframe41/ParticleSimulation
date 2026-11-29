@@ -15,7 +15,8 @@ public:
         int gridx = position.x / grid_size, gridy = position.x / grid_size;
         Particle newParticle = Particle(position, radius, gridx, gridy, objects.size());
         grid[gridx][gridy].push_back(objects.size());
-        return objects.emplace_back(newParticle);
+        objects.push_back(newParticle);
+        return objects.back();
     }
 
     void mousePull(sf::Vector2f pos) {
@@ -39,7 +40,8 @@ public:
         for (int i = 0; i < sub_steps; i++) {
             applyGravity();
             checkCollisions();
-            applyBorder();
+            // applyBorder();
+            applyBoundary();
             updateObjects(substep_dt);
         }
     }
@@ -54,10 +56,10 @@ public:
 
 
 private:
-    float                  window_size      = 840.0f;
+    float                  window_size      = 1000.0f;
     sf::Vector2f           gravity          = {0.0f, 1000.0f};
-    sf::Vector2f           boundary_center  = {420.0f, 420.0f};
-    float                  boundary_radius  = 100.0f; 
+    sf::Vector2f           boundary_center  = {500.0f, 500.0f};
+    float                  boundary_radius  = 500.0f; 
     std::vector<Particle>  objects;
     float                  step_dt          = 1.0f / 60;
     int                    sub_steps        = 8;

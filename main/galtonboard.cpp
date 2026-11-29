@@ -47,7 +47,7 @@ int main() {
  
     sf::Clock timer, fpstimer;
     sf::Font font;
-    font.loadFromFile("assets/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
 
     for (int i = 1; i <= 21; i++) {
         float height = 340 + i * 20;

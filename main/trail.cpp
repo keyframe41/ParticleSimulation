@@ -49,7 +49,7 @@ int main() {
 
     sf::Clock timer, fpstimer;
     sf::Font font;
-    font.loadFromFile("assets/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
 
     ObstacleBox& box = solver.addObstacleBox({800, 5000}, {800, 1400});
     box.rotation = -60;

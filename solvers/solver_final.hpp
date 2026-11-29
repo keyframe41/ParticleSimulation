@@ -33,7 +33,8 @@ public:
         int gridx = position.x / grid_size, gridy = position.x / grid_size;
         Particle newParticle = Particle(position, radius, gridx, gridy, objects.size());
         grid[gridx][gridy].push_back(newParticle.id);
-        return objects.emplace_back(newParticle);
+        objects.push_back(newParticle);
+        return objects.back();
     }
 
     ObstacleDot& addObstacleDot(float radius, sf::Vector2f start_position, 
@@ -41,7 +42,8 @@ public:
         // end position left empty signifies no movement
         if (end_position == sf::Vector2f{-1.0f, -1.0f}) end_position = start_position;
         ObstacleDot newDot = ObstacleDot(start_position, end_position, radius);
-        return dot_obstacles.emplace_back(newDot);
+        dot_obstacles.push_back(newDot);
+        return dot_obstacles.back();
     }
 
     ObstacleBox& addObstacleBox(
@@ -50,7 +52,8 @@ public:
         sf::Vector2f end_position = {-1.0f, 0.0f}) {
         if (end_position.x == -1.0f) end_position = start_position;
         ObstacleBox newBox = ObstacleBox(dimensions, start_position, end_position);
-        return box_obstacles.emplace_back(newBox);
+        box_obstacles.push_back(newBox);
+        return box_obstacles.back();
     }
 
     void mousePull(sf::Vector2f pos, float radius) {

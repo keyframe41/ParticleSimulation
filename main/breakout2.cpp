@@ -43,7 +43,7 @@ int main() {
 
     sf::Clock timer, fpstimer;
     sf::Font font;
-    font.loadFromFile("assets/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
 
     for (int i = 0; i < 256; i++)
         for (int j = 0; j < 100; j++) {

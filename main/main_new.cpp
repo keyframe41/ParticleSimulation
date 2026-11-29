@@ -48,7 +48,7 @@ int main() {
     bool done = false;
     int r, g, b;
     sf::Font font;
-    font.loadFromFile("/Library/Fonts/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
     // Optional obstable blocks
     // Upwards moving dots
     for (int i = 1; i <= 7; i++) {

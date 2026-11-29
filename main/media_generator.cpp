@@ -53,7 +53,7 @@ int main() {
  
     sf::Clock timer, fpstimer;
     sf::Font font;
-    font.loadFromFile("assets/JetBrainsMonoNL-Regular.ttf");
+    font.loadFromFile("../assets/JetBrainsMonoNL-Regular.ttf");
     // 2 up and down dots
     ObstacleDot& ldot = solver.addObstacleDot(20.0, {400.0, -20.0}, {400.0, window_height + 20.0});
     ldot.cycle_speed = 240.0 / 144.0;
