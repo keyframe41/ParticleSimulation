@@ -96,11 +96,13 @@ cmake --build build --config Release
 
 ### Run
 
-Each scene is built into `bin/`, for example:
+Run inside the `build` folder. Each scene is built into `bin/`, for example:
 
 ```bash
-./bin/main_new
-./bin/galtonboard
+cd build
+make
+../bin/main_new
+../bin/galtonboard
 ```
 
 ### Images and videos from particles
