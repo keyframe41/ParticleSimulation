@@ -1,5 +1,5 @@
 // New part 2 version
-// In its current state generates an image of my thumbnails, temove the reading from colors.txt to disable
+// In its current state can generate an image of my thumbnails, see the 'spawn particles' comment
 // Obstacles can be enabled using 'addObstacles'
 #include <iostream>
 #include <SFML/Graphics.hpp>
