@@ -25,7 +25,7 @@ Part 2 code uses `renderer_fast.hpp`, and `solver_final.hpp`. Some presets for t
 
 | Step | Particles at 60 FPS |
 | --- | --- |
-| Basic solver w/ basic grid hashing (Part 1) | ~1,000 |
+| Basic solver w/ basic grid hashing (Part 1) | ~2,000 |
 | + Improved grid hashing | ~8,000|
 | + Multithreading | ~12,000 |
 | + Vertex-array rendering | ~88,000 |
