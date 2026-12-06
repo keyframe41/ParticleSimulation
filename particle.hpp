@@ -27,9 +27,6 @@ struct Particle {
         position_last = position;
         position      = position + displacement + acceleration * (dt * dt);
         acceleration  = {};
-        
-        gridx = position.x / 15;
-        gridy = position.y / 15;
     }
 
     void accelerate(sf::Vector2f a) {

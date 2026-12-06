@@ -160,8 +160,8 @@ public:
     void checkCollisionsInSlice (int lcol, int rcol) { // Multithreading checks collisions in vertical slices to guarantee determnism
         int num_cells_width  = window_width  / grid_size;
         int num_cells_height = window_height / grid_size;
-        int      dx[] = {1, 1, 0, 0, -1};
-        int      dy[] = {0, 1, 0, 1, 1};
+        int dx[] = {1, 1, 0, 0, -1};
+        int dy[] = {0, 1, 0, 1, 1};
         for (int i = lcol; i < rcol; i++) {
             for (int j = 0; j < num_cells_height; j++) {
                 if (!grid[i][j].size()) continue;
@@ -356,7 +356,6 @@ public:
     void updateObjectsThreaded (int start, int end, float dt) {
         for (int i = start; i < end; i++) {
             Particle& obj = objects[i];
-            int cur_gridx = obj.gridx, cur_gridy = obj.gridy;
             obj.update(dt);
             obj.gridx = obj.position.x / grid_size;
             obj.gridy = obj.position.y / grid_size;
