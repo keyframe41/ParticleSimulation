@@ -121,9 +121,9 @@ int main() {
             spawned_count++;
             for (int i = 0; i < std::min(num_spawner, max_objects - num_objects); i++) {
                 auto& new_object = solver.addObject(spawn_position + sf::Vector2f{0.0f, i * (2 * radius + 4.0f)}, radius);
-                // if (color_file >> r >> g >> b) new_object.color = {static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b)};
-                // else new_object.color = currentColor;
-                new_object.color = currentColor;
+                if (color_file >> r >> g >> b) new_object.color = {static_cast<uint8_t>(r), static_cast<uint8_t>(g), static_cast<uint8_t>(b)};
+                else new_object.color = currentColor;
+                // new_object.color = currentColor;
                 solver.setObjectVelocity(new_object, spawn_velocity * sf::Vector2f{0.8, 0.6});
             }
             if (spawned_count / 50 >= num_spawner && num_spawner < max_spawner) num_spawner++;

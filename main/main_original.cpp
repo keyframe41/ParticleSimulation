@@ -77,16 +77,10 @@ int main() {
         fpstimer.restart();
         solver.update();
         // Render objects
-        // window.clear(sf::Color::Black);
-        window.clear(sf::Color::White);
-        // Draw objects
+        window.clear(sf::Color::Black);
         sf::CircleShape circle{1.0f};
         circle.setPointCount(32);
         circle.setOrigin({1.0f, 1.0f});
-        sf::CircleShape boundary{500.0f};
-        boundary.setPointCount(256);
-        boundary.setFillColor(sf::Color::Black);
-        window.draw(boundary);
         const auto& objects = solver.getObjects();
         for (const auto& obj : objects) {
             circle.setPosition(obj.position);

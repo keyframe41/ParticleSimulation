@@ -10,7 +10,7 @@
 struct TaskQueue {
     std::queue<std::function<void()>> tasks;
     std::mutex                        mutex_;
-    std::atomic<int>                  remaining_tasks = 0;
+    std::atomic<int>                  remaining_tasks{0};
 
     void addTask(std::function<void()>&& callback) {
         std::lock_guard<std::mutex> lock_guard{mutex_};

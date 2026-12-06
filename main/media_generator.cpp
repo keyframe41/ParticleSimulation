@@ -24,8 +24,8 @@ static sf::Color getColor(float t) {
 int main() {
     std::ios::sync_with_stdio(false);
     std::cin.tie(0); std::cout.tie(0);
-    freopen("colors.txt", "r", stdin); // For input
-    // freopen("positions.txt", "w", stdout); // For output
+    // freopen("colors.txt", "r", stdin); // For input
+    freopen("positions.txt", "w", stdout); // For output
 
     // Create window
     constexpr int window_width  = 1840;

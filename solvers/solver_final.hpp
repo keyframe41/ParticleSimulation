@@ -95,8 +95,8 @@ public:
     sf::Vector2f             gravity          = {0.0f, 250.0f}; // 250
     std::vector<Particle>    objects;
 
-    std::vector<ObstacleDot>  dot_obstacles;
-    std::vector<ObstacleBox>  box_obstacles;
+    std::vector<ObstacleDot> dot_obstacles;
+    std::vector<ObstacleBox> box_obstacles;
 
     float                    substeps         = 8;
     float                    substep_dt       = 1.0f / (60 * 8);
