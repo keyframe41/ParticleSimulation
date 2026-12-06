@@ -14,12 +14,12 @@ Part 2 code uses `renderer_fast.hpp`, and `solver_final.hpp`. Some presets for t
 
 ## How it works
 
-- **Velocity Verlet integration**, a second order integrator which is more stable (energy conservation speaking) than basic Euler integration. Each frame is split into 8 substeps (effectively 480 Hz), which keeps fast particles from going too far into obstacles or passing through without colliding.
-- **Collisions** between particles, done by pushing them apart along the line between their centers, and also dependent on particles' mass (they are all set equal currently in the repo). Walls also bounce particles with a dampening factor.
-- **Grid hashing** to speed up collisions by dividing the window into many small cells and updating the list of particles per cell every step, so each particle is only tested against particles in neighboring cells and runtime is no longer  `O(N^2)`.
-- **Multithreading.** The grid is split into vertical slices (multiple grid cells wide, 1 slice per thread), and all collisions/forces are processed in two passes, first the even-numbered and then the odd-numbered. This way threads don't access neighboring cells at the same time and the simulation can be kept deterministic.
-- **Circular and rectangular obstacles** which can move in two settings as well as rotate. To collide with a rotated box, a particle is transformed into that box's coordinate frame with a rotation matrix so it can be treated as an ordinary box with horizontal/vertical edges, and transformed back into the global frame with the inverse rotation (I like this, it was quite clever). The rectangular boxes can also have an optional durability setting so they fade out.
-- **Rendering** using vertex arrays, so all particles are drawn using one call, same goes for obstacles. Trails can be added to particles.
+- Velocity Verlet integration, a second order integrator which is more stable (energy conservation speaking) than basic Euler integration. Each frame is split into 8 substeps (effectively 480 Hz), which keeps fast particles from going too far into obstacles or passing through without colliding.
+- Collisions between particles, done by pushing them apart along the line between their centers, and also dependent on particles' mass (they are all set equal currently in the repo). Walls also bounce particles with a dampening factor.
+- Grid hashing to speed up collisions by dividing the window into many small cells and updating the list of particles per cell every step, so each particle is only tested against particles in neighboring cells and runtime is no longer  `O(N^2)`.
+- Multithreading: the grid is split into vertical slices (multiple grid cells wide, 1 slice per thread), and all collisions/forces are processed in two passes, first the even-numbered and then the odd-numbered. This way threads don't access neighboring cells at the same time and the simulation can be kept deterministic.
+- Circular and rectangular obstacles which can move in two settings (loop or oscillate along a line) as well as rotate. To collide with a rotated box, a particle is transformed into that box's coordinate frame with a rotation matrix so it can be treated as an ordinary box with horizontal/vertical edges, and transformed back into the global frame with the inverse rotation (I like this, it was quite clever). The rectangular boxes can also have an optional durability setting so they fade out.
+- Rendering using vertex arrays, so all particles are drawn using one call, same goes for obstacles. Trails can be added to particles.
 
 ## Performance
 
@@ -118,9 +118,9 @@ Without a `colors.txt`, the scenes fall back to rainbow colors.
 
 ## Credits
 
-- **Pezzza's Work** who inspired the project (and also led to my channel taking off). The two-pass threaded collision scheme follows the approach shown in his video, and `thread.hpp` is adapted from his version [VerletSFML-Multithread](https://github.com/johnBuffer/VerletSFML-Multithread).
-- **Font:** JetBrains Mono, under the SIL Open Font License ([assets/OFL.txt](assets/OFL.txt)).
-- **Build setup:** based on SFML's [CMake project template](https://github.com/SFML/cmake-sfml-project).
+- Pezzza's Work who inspired the project (and also led to my channel taking off). The two-pass threaded collision scheme follows the approach shown in his video, and `thread.hpp` is adapted from his version [VerletSFML-Multithread](https://github.com/johnBuffer/VerletSFML-Multithread).
+- JetBrains Mono font, under the SIL Open Font License ([assets/OFL.txt](assets/OFL.txt)).
+- Setup based on SFML's [CMake project template](https://github.com/SFML/cmake-sfml-project).
 
 ## License
 
